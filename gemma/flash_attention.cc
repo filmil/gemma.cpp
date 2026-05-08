@@ -1632,7 +1632,7 @@ HWY_NOINLINE void TileFlashAttentionReturnExpSumsAndMaxLogits(
           x_1_p_0, x_1_p_1, x_2_p_0, x_2_p_1, x_3_p_0, x_3_p_1, x_4_p_0,
           x_4_p_1, x_5_p_0, x_5_p_1, x_6_p_0, x_6_p_1, x_7_p_0, x_7_p_1);
     } else {
-      static_assert(false,
+      static_assert(sizeof(Q_T) == 0,
                     "Query type not supported, only float, BF16, and "
                     "Int16 are supported");
     }

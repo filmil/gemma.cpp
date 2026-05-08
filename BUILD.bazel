@@ -758,3 +758,31 @@ cc_binary(
         "@nlohmann_json//:json",
     ],
 )
+
+cc_binary(
+    name = "gemma_api_server",
+    srcs = ["gemma/api_server.cc"],
+    deps = [
+        ":args",
+        ":gemma_args",
+        ":gemma_lib",
+        ":matmul",
+        "@cpp-httplib//:cpp-httplib",
+        "@highway//:hwy",
+        "@nlohmann_json//:json",
+    ],
+)
+
+cc_binary(
+    name = "gemma_api_client",
+    srcs = ["gemma/api_client.cc"],
+    deps = [
+        ":args",
+        ":gemma_args",
+        ":gemma_lib",
+        ":matmul",
+        "@cpp-httplib//:cpp-httplib",
+        "@highway//:hwy",
+        "@nlohmann_json//:json",
+    ],
+)

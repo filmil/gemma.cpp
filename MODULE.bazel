@@ -25,6 +25,21 @@ git_override(
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 http_archive(
+    name = "cpp-httplib",
+    build_file_content = """
+cc_library(
+    name = "cpp-httplib",
+    hdrs = ["httplib.h"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
+""",
+    sha256 = "405abd8170f2a446fc8612ac635d0db5947c0d2e156e32603403a4496255ff00",
+    strip_prefix = "cpp-httplib-0.18.1",
+    urls = ["https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.18.1.tar.gz"],
+)
+
+http_archive(
     name = "com_google_absl_py",
     sha256 = "8a3d0830e4eb4f66c4fa907c06edf6ce1c719ced811a12e26d9d3162f8471758",
     strip_prefix = "abseil-py-2.1.0",

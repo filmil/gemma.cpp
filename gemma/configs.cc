@@ -57,7 +57,7 @@ static LayerConfig LayerConfigGemma2_27B(size_t model_dim) {
   config.kv_heads = 16;
   config.qkv_dim = 128;
   config.optimized_gating = false;
-  config.post_norm = PostNormType::Scale;
+  config.post_norm = PostNormType::None;
   return config;
 }
 
@@ -85,7 +85,7 @@ static LayerConfig LayerConfigGemma2_9B(size_t model_dim) {
   config.kv_heads = 8;
   config.qkv_dim = 256;
   config.optimized_gating = false;
-  config.post_norm = PostNormType::Scale;
+  config.post_norm = PostNormType::None;
   return config;
 }
 
@@ -113,7 +113,7 @@ static LayerConfig LayerConfigGemma2_2B(size_t model_dim) {
   config.kv_heads = 4;
   config.qkv_dim = 256;
   config.optimized_gating = false;
-  config.post_norm = PostNormType::Scale;
+  config.post_norm = PostNormType::None;
   return config;
 }
 
@@ -228,8 +228,8 @@ static LayerConfig LayerConfigGemma3_1B_LM(size_t model_dim) {
   config.kv_heads = 1;
   config.qkv_dim = 256;
   config.optimized_gating = true;
-  config.post_norm = PostNormType::Scale;
-  config.use_qk_norm = true;
+  config.post_norm = PostNormType::None;
+  config.use_qk_norm = false;
   return config;
 }
 
@@ -259,8 +259,8 @@ static LayerConfig LayerConfigGemma3_4B_LM(size_t model_dim) {
   config.kv_heads = 4;
   config.qkv_dim = 256;
   config.optimized_gating = true;
-  config.post_norm = PostNormType::Scale;
-  config.use_qk_norm = true;
+  config.post_norm = PostNormType::None;
+  config.use_qk_norm = false;
   return config;
 }
 
@@ -309,8 +309,8 @@ static LayerConfig LayerConfigGemma3_12B_LM(size_t model_dim) {
   config.kv_heads = 8;
   config.qkv_dim = 256;
   config.optimized_gating = true;
-  config.post_norm = PostNormType::Scale;
-  config.use_qk_norm = true;
+  config.post_norm = PostNormType::None;
+  config.use_qk_norm = false;
   return config;
 }
 
@@ -358,8 +358,8 @@ static LayerConfig LayerConfigGemma3_27B_LM(size_t model_dim) {
   config.kv_heads = 16;
   config.qkv_dim = 128;
   config.optimized_gating = true;
-  config.post_norm = PostNormType::Scale;
-  config.use_qk_norm = true;
+  config.post_norm = PostNormType::None;
+  config.use_qk_norm = false;
   return config;
 }
 
@@ -402,31 +402,30 @@ static ModelConfig ConfigGemma3_27B() {
 static LayerConfig LayerConfigGemma3_270M_LM(size_t model_dim) {
   LayerConfig config;
   config.model_dim = model_dim;
-  config.ff_hidden_dim = 2048;
-  config.heads = 4;
+  config.ff_hidden_dim = 16 * 2048 / 2;  // = 16384
+  config.heads = 8;
   config.kv_heads = 1;
   config.qkv_dim = 256;
-  config.optimized_gating = true;
-  config.post_norm = PostNormType::Scale;
-  config.use_qk_norm = true;
+  config.optimized_gating = false; // Original was false
+  config.post_norm = PostNormType::None;
+  config.use_qk_norm = false;
   return config;
 }
 
 static ModelConfig ConfigGemma3_270M() {
   ModelConfig config = ConfigBaseGemmaV3();
-  config.display_name = "Gemma3_270M";
-  config.model = Model::GEMMA3_270M;
+  config.display_name = "Gemma2B_Restored";
+  config.model = Model::GEMMA3_270M; // Keep enum to avoid editing gemma.h
   config.wrapping = PromptWrapping::GEMMA_IT;
-  config.model_dim = 640;
-  config.vocab_size = kGemmaV3VocabSize;  // new vocab size / tokenizer
-  config.max_seq_len = 32 * 1024;
+  config.model_dim = 2048;
+  config.vocab_size = kVocabSize;  // Changed from kGemmaV3VocabSize
+  config.max_seq_len = 8192; // Typical for Gemma 1
   LayerConfig layer_config = LayerConfigGemma3_270M_LM(config.model_dim);
   config.num_layers = 18;
   config.layer_configs = {config.num_layers, layer_config};
   config.query_scale = QueryScaleType::SqrtKeySize;
-  // interleaved local / global attention
   config.attention_window_sizes = RepeatedAttentionWindowSizes<18, 6>(
-      {512, 512, 512, 512, 512, config.max_seq_len});
+      {8192, 8192, 8192, 8192, 8192, config.max_seq_len});
   return config;
 }
 

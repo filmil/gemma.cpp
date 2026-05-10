@@ -274,7 +274,7 @@ private:
     httplib::Error error;
     bool success = use_https_ ? ssl_client_->send(req, res, error) : client_->send(req, res, error);
     
-    if (res.status == 200 && !accumulated_response.empty()) {
+    if (success && res.status == 200 && !accumulated_response.empty()) {
       return json{
         {"candidates", {{
           {"content", {

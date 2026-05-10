@@ -31,6 +31,8 @@ cc_library(
     name = "cpp-httplib",
     hdrs = ["httplib.h"],
     includes = ["."],
+    defines = ["CPPHTTPLIB_OPENSSL_SUPPORT"],
+    linkopts = ["-lssl", "-lcrypto"],
     visibility = ["//visibility:public"],
 )
 """,
